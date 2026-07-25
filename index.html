@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timer</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    <div class="timer-container">
+        <div class="timer-content">
+            <h1>Countdown Timer</h1>
+            <input type="number" placeholder="Enter your timer number" id="input-number">
+            <button id="start-btn">Start</button>
+            <p>Remaining time : <span id="result">result</span></p>
+        </div>
+    </div>
+
+    <script>
+        const input = document.querySelector("#input-number");
+        const btn = document.querySelector("#start-btn");
+        const result = document.querySelector("#result");
+
+        btn.addEventListener("click",()=>{
+            let inputvalue = Number(input.value);
+          let timeer =  setInterval(()=>{
+                  inputvalue--;
+                  result.textContent = inputvalue;
+                  if(inputvalue <= 0){
+                    clearInterval(timeer)
+                    result.textContent = "times up"
+                  }
+            },1000)
+        })
+
+    </script>
+</body>
+</html>
